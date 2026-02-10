@@ -1,0 +1,88 @@
+📌 Problem Name:
+Two Sum
+
+🔑 Key Idea / Pattern:
+Hashing
+Complement lookup
+Array + HashMap
+
+🐌 Brute Force Approach:
+Check all pairs (i, j)
+If nums[i] + nums[j] == target
+
+Time: O(n²)
+Space: O(1)
+
+⚡ Optimized Approach:
+Use HashMap to store value → index
+For each element, check if target - current exists
+
+🪜 Algorithm Steps:
+Create empty HashMap
+Traverse array
+For each element x:
+Check if target - x exists in map
+If yes → return indices
+Else → store x with its index
+
+🧩 Code Logic (Java):
+
+HashMap<Integer, Integer> map = new HashMap<>();
+
+for (int i = 0; i < nums.length; i++) {
+    int complement = target - nums[i];
+
+    if (map.containsKey(complement)) {
+        return new int[]{ map.get(complement), i };
+    }
+
+    map.put(nums[i], i);
+}
+
+
+⏱ Time & Space Complexity:
+Time: O(n)
+Space: O(n)
+
+⚠️ Edge Cases:
+Duplicate numbers (e.g., [3,3], target = 6)
+Negative numbers
+Same element cannot be used twice
+
+❌ Common Mistakes:
+Inserting into map before checking
+Returning values instead of indices
+Using two loops unnecessarily
+
+🔁 When to use this pattern again:
+Pair sum problems
+Subarray sum
+Frequency counting
+Lookup problems
+
+🎯 Interview Questions (Two Sum / HashMap):
+
+1. Why do we use a HashMap in the Two Sum problem?
+
+It allows O(1) average-time lookup for the required complement.
+It reduces the overall time complexity from O(n²) to O(n).
+
+2. Why is map.put() placed after the if condition?
+
+To prevent using the same element twice for the sum.
+To ensure pairing happens only with previously visited elements.
+
+3. What does the HashMap store in the Two Sum solution?
+
+The array value as key and its index as value.
+This helps quickly retrieve the index of the complement.
+
+4. How does the solution handle duplicate values like [3,3]?
+
+The first occurrence is stored in the map.
+The second occurrence finds it and forms a valid pair with different indices.
+
+5. What are the time and space complexities of the optimized Two Sum solution?
+
+Time Complexity: O(n) due to single traversal.
+Space Complexity: O(n) due to extra HashMap storage.
